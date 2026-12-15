@@ -1,0 +1,184 @@
+import type {
+  ActionDefinition,
+  ActionMetadata,
+  ActionParam,
+  ActionReturnTypeForOptions,
+  ApplyActionOptions,
+  ApplyBatchActionOptions,
+} from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+
+export namespace executeTopologyOperation {
+  // Represents the definition of the parameters for the action
+  export type ParamsDefinition = {
+    cellSize: {
+      displayName: 'CellSize';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    executedAt: {
+      displayName: 'ExecutedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    operationType: {
+      displayName: 'OperationType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    postVertexCount: {
+      displayName: 'PostVertexCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    preVertexCount: {
+      displayName: 'PreVertexCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+  };
+
+  /**
+   * Run a mesh topology transformation (remesh, subdivide, repair, or hole fill) and record results.
+   */
+  export interface Params {
+    readonly cellSize: ActionParam.PrimitiveType<'double'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly executedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly operationType: ActionParam.PrimitiveType<'string'>;
+
+    readonly postVertexCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly preVertexCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+  }
+
+  // Represents a fqn of the action
+  export interface Signatures {
+    /**
+     * Run a mesh topology transformation (remesh, subdivide, repair, or hole fill) and record results.
+     */
+    applyAction<OP extends ApplyActionOptions>(
+      args: executeTopologyOperation.Params,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+
+    batchApplyAction<OP extends ApplyBatchActionOptions>(
+      args: ReadonlyArray<executeTopologyOperation.Params>,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+  }
+}
+
+/**
+ * Run a mesh topology transformation (remesh, subdivide, repair, or hole fill) and record results.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"double">} cellSize
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} operationType
+ * @param {ActionParam.PrimitiveType<"integer">} [postVertexCount]
+ * @param {ActionParam.PrimitiveType<"integer">} preVertexCount
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ */
+export interface executeTopologyOperation extends ActionDefinition<executeTopologyOperation.Signatures> {
+  __DefinitionMetadata?: {
+    apiName: 'executeTopologyOperation';
+    description: 'Run a mesh topology transformation (remesh, subdivide, repair, or hole fill) and record results.';
+    displayName: 'Execute Topology Operation';
+    modifiedEntities: {
+      TopologyOperation: {
+        created: true;
+        modified: false;
+      };
+    };
+    parameters: executeTopologyOperation.ParamsDefinition;
+    rid: 'ri.action.execute-topology-operation';
+    status: 'ACTIVE';
+    type: 'action';
+    unsanitizedApiName: 'execute-topology-operation';
+
+    signatures: executeTopologyOperation.Signatures;
+  };
+  apiName: 'executeTopologyOperation';
+  type: 'action';
+  unsanitizedApiName: 'execute-topology-operation';
+  osdkMetadata: typeof $osdkMetadata;
+}
+
+export const executeTopologyOperation: executeTopologyOperation = {
+  apiName: 'executeTopologyOperation',
+  type: 'action',
+  unsanitizedApiName: 'execute-topology-operation',
+  osdkMetadata: $osdkMetadata,
+};
