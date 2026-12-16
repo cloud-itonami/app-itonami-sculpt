@@ -17,22 +17,49 @@ import type {
 
 export namespace SymmetrySetting {
   export type PropertyKeys =
+    | 'axisXenabled'
+    | 'axisYenabled'
+    | 'axisZenabled'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'mirrorX'
-    | 'mirrorY'
-    | 'mirrorZ'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly appliedProject: $SingleLinkAccessor<SculptProject>;
+    readonly parentProject: $SingleLinkAccessor<SculptProject>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AxisXenabled'
+     */
+    readonly axisXenabled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AxisYenabled'
+     */
+    readonly axisYenabled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AxisZenabled'
+     */
+    readonly axisZenabled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,21 +93,15 @@ export namespace SymmetrySetting {
     /**
      *   property status: active
      *
-     *   display name: 'MirrorX'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mirrorX: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MirrorY'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly mirrorY: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MirrorZ'
-     */
-    readonly mirrorZ: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface SymmetrySetting extends $ObjectTypeDefinition {
     strictProps: SymmetrySetting.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SymmetrySetting';
-    description: 'Axis-aligned symmetry configuration for brush operations.';
+    description: 'Per-axis symmetry configuration (X, Y, Z mirroring) for a sculpt project.';
     displayName: 'Symmetry Setting';
     icon: {
       type: 'blueprint';
@@ -132,18 +153,42 @@ export interface SymmetrySetting extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appliedProject: $ObjectMetadata.Link<SculptProject, false>;
+      parentProject: $ObjectMetadata.Link<SculptProject, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AxisXenabled'
+       */
+      axisXenabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AxisYenabled'
+       */
+      axisYenabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AxisZenabled'
+       */
+      axisZenabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +222,15 @@ export interface SymmetrySetting extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MirrorX'
+       *   display name: 'OntologyVerificationState'
        */
-      mirrorX: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MirrorY'
+       *   display name: 'RepositoryAnchorId'
        */
-      mirrorY: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MirrorZ'
-       */
-      mirrorZ: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

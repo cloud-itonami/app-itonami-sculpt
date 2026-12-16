@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sculpt-v1",
   "ontologyApiName": "cloudItonamiAppItonamiSculpt",
-  "ontologySha256": "cdf67cf2c517041015b42eee9ab361ced94ea0b1d52cba2de0dbcc369a7e7665",
-  "ontologyMetadataSha256": "5ff484120f5a53c5ed930f9848298f6f98e2f3deb07fc3eca34b7cb2feb124f8",
-  "sdkTreeSha256": "64187bf032c7d36b1c3d28e8f131d6c310adbd550d18475d7649f8ada587747e",
-  "fileCount": 20,
+  "ontologySha256": "287c3e34c4c958fd1951043d1375afc4aadf2d0a74156c953e64242766a1d0f8",
+  "ontologyMetadataSha256": "19dedcb44bcb94f2c81c57241a48fbea8bbd6ae109335a63b5e82bff64186057",
+  "sdkTreeSha256": "852da7a3cedb5e717146a75944fac0150e0101e0ec9f4fc76d31ad2f5b5afa58",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "317feda1bb406ccaebdffec1f78c09f43e16f23a71cd79dca67c6e428099fe09"
+      "sha256": "a5b68f5abd9f5bbe37a80cd1b20a5972a08a6e702c65dd67d879da7d0bb1b642"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "dd27a645bbd02851fa243f0e5c7e3b887b0267935bf826cdc86fef4f0012065b"
+      "sha256": "7c29648a52402567b696385b28557dadcd96fcb0e2c759c8a1eaeb67c803d148"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/addSculptLayer.ts",
-      "sha256": "d038ab704b068cbee752b593f2bc583e9a2346fac8e6b0e3cf2e7a742530b032"
+      "sha256": "73b0203b04b5e092ac33dd5f9eaf4d3b447ddc7829581b96c4e1af65263a8a8a"
     },
     {
       "path": "sdk/ontology/actions/applyBrushStroke.ts",
-      "sha256": "c4e2dd6b2a8982ec77b2b122ef17cab3b766eb2f68e340c69409027ca1dc4e9c"
+      "sha256": "4e9f187826d719fd57240ac36640f5d15828c525f0f160ada3617feb64e141dd"
     },
     {
       "path": "sdk/ontology/actions/createSculptProject.ts",
-      "sha256": "b891a5ec02c0a3cb1ecc8a41b05bdab6b9888aa70b0300bfa13520d4d41d01d6"
+      "sha256": "5f8ca34fb0d4c93baec2cc623a145cf3a98f312d7add73fca2d3d446270e14d1"
     },
     {
       "path": "sdk/ontology/actions/executeTopologyOperation.ts",
-      "sha256": "74f3cf3f9e73bd227d593f06fc24c0573a1b795d08211f07c41c18f4095d4662"
+      "sha256": "77e3701c27f031b6a4754ec249edd8e6641a3a36f2b0fbc9751c350b00b109f6"
     },
     {
       "path": "sdk/ontology/actions/toggleSymmetryAxis.ts",
-      "sha256": "e5c2dbe4b24caf45c45d7c3100f4c561e2dec26aa21c658a5342a3e7752a6cde"
+      "sha256": "3d5f78a61171ba8b3799c2e15a13a2bae4f738a9db77cf9ea0494b37a9f330d0"
     },
     {
       "path": "sdk/ontology/actions/updateMaskState.ts",
-      "sha256": "196022d915e51a5f46341bd079d6f11e04c3b1230437cea94f4777faa7bafeca"
+      "sha256": "8d7b332d2e55ad61de3bfa6f7a73c602f132046910d42a94f0689effd5e7d41f"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "319b9b151c346a6826ab1caddb25fafbdd157a4707f5ab73199053f624d06bb8"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "469a76dd24b6651631fef0aaa6da77d3e0adb5c799c20c5c13c68f89e88b6c20"
+      "sha256": "8e9be5fa50f42dcc85722a0a961d8d768ccd9bff011c87abed4b3dfab49efa5c"
     },
     {
       "path": "sdk/ontology/objects/BrushStroke.ts",
-      "sha256": "52fdac44693e0c9ce0735dfa2b99acceeffcfcbdae13f339e82fe87592f86e8d"
+      "sha256": "ecb9297f7e0b5f12935ccaa9564fb12c9b3273b6d8ce972ffb898739f65b6f8f"
     },
     {
       "path": "sdk/ontology/objects/MaskState.ts",
-      "sha256": "42fde13af3021e3d76e19214b91fba943bd25a294f05267911d6928e826dd33d"
+      "sha256": "053554e0499d669e7fb19dc411337d935b205bf1dcf6741f3d3232141fe6ebe5"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "916a32f1e8c3205823ce7934fae91364c18c6fadd76a451d27c2a701989e5666"
     },
     {
       "path": "sdk/ontology/objects/SculptLayer.ts",
-      "sha256": "f5b3f0371f3a8eb6bf8bea55f36e71b104a1c6ce5bbdc114fb7395093df9138e"
+      "sha256": "5a299eaaed366ca9235956d710477cba02f1e428a106eb29bfee6861a5337656"
     },
     {
       "path": "sdk/ontology/objects/SculptProject.ts",
-      "sha256": "dba1d8980c51b4e946bf2579dc6fe764e9e21ddb658af1d82071ee6cc1f6eb34"
+      "sha256": "7f33f38a4f0cd56846307198d971f3cdfb2fe5a02a018828e3ba68871b495e83"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "57e3ea1f87d424cf65042cc5b63ec9a76223eacea8dc45df2be41c63ef0aeeb3"
     },
     {
       "path": "sdk/ontology/objects/SymmetrySetting.ts",
-      "sha256": "eb9359e8e682a899ae9c46b2ecf7f99557ac8b7b544f8d335778efdf94d2374b"
+      "sha256": "1248f5f82ce2021186d5ff674d91ab6fc89f9c0b153ddb5ac4216eb49767e5e7"
     },
     {
       "path": "sdk/ontology/objects/TopologyOperation.ts",
-      "sha256": "5ecaf12fe6887e2e525fd8b142bf3e6d570022e9cc364d569f52d07fbb1bf2ea"
+      "sha256": "ee01eeb2184d993c26c7778df9aa1eab35e71ef4ffe778d49caac83e84fc3467"
     },
     {
       "path": "sdk/ontology/queries.ts",

@@ -2,7 +2,7 @@
   "actionTypes": {
     "add-sculpt-layer": {
       "apiName": "add-sculpt-layer",
-      "description": "Append a new named layer to the active sculpt project at the top of the stack.",
+      "description": "Append a new named layer to the project's layer stack at the specified index.",
       "displayName": "Add Sculpt Layer",
       "operations": [
         {
@@ -11,6 +11,403 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isBaked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsBaked",
+          "required": false,
+          "typeClasses": []
+        },
+        "isVisible": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVisible",
+          "required": false,
+          "typeClasses": []
+        },
+        "layerIndex": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "LayerIndex",
+          "required": true,
+          "typeClasses": []
+        },
+        "layerName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LayerName",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "opacity": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Opacity",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.add-sculpt-layer",
+      "status": "ACTIVE"
+    },
+    "apply-brush-stroke": {
+      "apiName": "apply-brush-stroke",
+      "description": "Record a brush stroke event with tool parameters against the active layer.",
+      "displayName": "Apply Brush Stroke",
+      "operations": [
+        {
+          "objectTypeApiName": "BrushStroke",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "appliedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AppliedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "radius": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Radius",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "strength": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Strength",
+          "required": true,
+          "typeClasses": []
+        },
+        "strokeSpacing": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "StrokeSpacing",
+          "required": false,
+          "typeClasses": []
+        },
+        "toolType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ToolType",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.apply-brush-stroke",
+      "status": "ACTIVE"
+    },
+    "create-sculpt-project": {
+      "apiName": "create-sculpt-project",
+      "description": "Initialize a new sculpting document with a base mesh and default layer stack.",
+      "displayName": "Create Sculpt Project",
+      "operations": [
+        {
+          "objectTypeApiName": "SculptProject",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -106,358 +503,6 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "isVisible": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVisible",
-          "required": false,
-          "typeClasses": []
-        },
-        "layerIndex": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "LayerIndex",
-          "required": true,
-          "typeClasses": []
-        },
-        "layerName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LayerName",
-          "required": true,
-          "typeClasses": []
-        },
-        "opacity": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Opacity",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.add-sculpt-layer",
-      "status": "ACTIVE"
-    },
-    "apply-brush-stroke": {
-      "apiName": "apply-brush-stroke",
-      "description": "Record a brush stroke with tool parameters onto the currently active layer.",
-      "displayName": "Apply Brush Stroke",
-      "operations": [
-        {
-          "objectTypeApiName": "BrushStroke",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "affectedVertexCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "AffectedVertexCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "appliedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AppliedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "radius": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Radius",
-          "required": true,
-          "typeClasses": []
-        },
-        "strength": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Strength",
-          "required": true,
-          "typeClasses": []
-        },
-        "strokeSpacing": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "StrokeSpacing",
-          "required": false,
-          "typeClasses": []
-        },
-        "toolType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ToolType",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.apply-brush-stroke",
-      "status": "ACTIVE"
-    },
-    "create-sculpt-project": {
-      "apiName": "create-sculpt-project",
-      "description": "Initialize a new sculpt project with a base mesh and default layer.",
-      "displayName": "Create Sculpt Project",
-      "operations": [
-        {
-          "objectTypeApiName": "SculptProject",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isArchived": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsArchived",
-          "required": false,
-          "typeClasses": []
-        },
-        "meshFaceCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MeshFaceCount",
           "required": true,
           "typeClasses": []
         },
@@ -470,6 +515,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "projectName": {
           "dataType": {
             "type": "string"
@@ -477,6 +531,15 @@
           "description": "",
           "displayName": "ProjectName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +566,7 @@
     },
     "execute-topology-operation": {
       "apiName": "execute-topology-operation",
-      "description": "Run a mesh topology transformation (remesh, subdivide, repair, or hole fill) and record results.",
+      "description": "Run a mesh topology operation (remesh, repair, or diagnose) against the project mesh.",
       "displayName": "Execute Topology Operation",
       "operations": [
         {
@@ -512,13 +575,13 @@
         }
       ],
       "parameters": {
-        "cellSize": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CellSize",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -619,6 +682,24 @@
             }
           }
         },
+        "isCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompleted",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "operationType": {
           "dataType": {
             "type": "string"
@@ -628,21 +709,21 @@
           "required": true,
           "typeClasses": []
         },
-        "postVertexCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PostVertexCount",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "preVertexCount": {
+        "targetVertexCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "PreVertexCount",
+          "displayName": "TargetVertexCount",
           "required": true,
           "typeClasses": []
         },
@@ -670,7 +751,7 @@
     },
     "toggle-symmetry-axis": {
       "apiName": "toggle-symmetry-axis",
-      "description": "Enable or disable mirroring along a specified axis (X, Y, or Z).",
+      "description": "Enable or disable mirroring on a specified axis (X, Y, or Z).",
       "displayName": "Toggle Symmetry Axis",
       "operations": [
         {
@@ -679,6 +760,42 @@
         }
       ],
       "parameters": {
+        "axisXenabled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AxisXenabled",
+          "required": true,
+          "typeClasses": []
+        },
+        "axisYenabled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AxisYenabled",
+          "required": true,
+          "typeClasses": []
+        },
+        "axisZenabled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AxisZenabled",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,31 +885,22 @@
             }
           }
         },
-        "mirrorX": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MirrorX",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "mirrorY": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MirrorY",
-          "required": true,
-          "typeClasses": []
-        },
-        "mirrorZ": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "MirrorZ",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -819,7 +927,7 @@
     },
     "update-mask-state": {
       "apiName": "update-mask-state",
-      "description": "Apply a mask operation (clear, invert, grow, shrink, blur, sharpen) and update vertex counts.",
+      "description": "Apply a mask operation (clear, invert, grow, shrink, blur, sharpen) and update masked-vertex count.",
       "displayName": "Update Mask State",
       "operations": [
         {
@@ -828,6 +936,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -917,12 +1034,21 @@
             }
           }
         },
-        "lastMaskOperation": {
+        "isMaskActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsMaskActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastOperation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LastMaskOperation",
+          "displayName": "LastOperation",
           "required": true,
           "typeClasses": []
         },
@@ -935,13 +1061,22 @@
           "required": true,
           "typeClasses": []
         },
-        "unmaskedVertexCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UnmaskedVertexCount",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -969,117 +1104,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-sculpt under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BrushStroke": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1088,9 +1215,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "appliedLayer",
+          "apiName": "targetLayer",
           "cardinality": "ONE",
-          "displayName": "appliedLayer",
+          "displayName": "targetLayer",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SculptLayer.layer-receives-stroke.BrushStroke",
           "objectTypeApiName": "SculptLayer",
@@ -1101,7 +1228,7 @@
         "aliases": [],
         "apiName": "BrushStroke",
         "datasources": [],
-        "description": "A single brush stroke applied to a sculpt layer, recording tool parameters and affected vertices.",
+        "description": "A single brush application event recorded against a sculpt layer, capturing tool parameters and spatial data.",
         "displayName": "Brush Stroke",
         "icon": {
           "color": "#2D72D2",
@@ -1111,24 +1238,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "affectedVertexCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "AffectedVertexCount",
-            "rid": "ri.BrushStroke.affectedVertexCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "appliedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "AppliedAt",
             "rid": "ri.BrushStroke.appliedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BrushStroke.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1195,12 +1322,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BrushStroke.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "radius": {
             "dataType": {
               "type": "double"
             },
             "displayName": "Radius",
             "rid": "ri.BrushStroke.radius",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BrushStroke.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1277,7 +1428,7 @@
     "MaskState": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1286,11 +1437,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "trackedProject",
+          "apiName": "parentProject",
           "cardinality": "ONE",
-          "displayName": "trackedProject",
+          "displayName": "parentProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SculptProject.project-tracks-mask-state.MaskState",
+          "linkTypeRid": "ri.SculptProject.project-has-mask-state.MaskState",
           "objectTypeApiName": "SculptProject",
           "status": "ACTIVE"
         }
@@ -1299,7 +1450,7 @@
         "aliases": [],
         "apiName": "MaskState",
         "datasources": [],
-        "description": "Vertex masking state for a sculpt project, tracking masked and unmasked vertex counts.",
+        "description": "Vertex masking state for a sculpt project, tracking masked-vertex count and mask operations.",
         "displayName": "Mask State",
         "icon": {
           "color": "#2D72D2",
@@ -1309,6 +1460,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MaskState.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1369,12 +1532,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastMaskOperation": {
+          "isMaskActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsMaskActive",
+            "rid": "ri.MaskState.isMaskActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastOperation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LastMaskOperation",
-            "rid": "ri.MaskState.lastMaskOperation",
+            "displayName": "LastOperation",
+            "rid": "ri.MaskState.lastOperation",
             "status": {
               "type": "active"
             },
@@ -1393,12 +1568,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unmaskedVertexCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "UnmaskedVertexCount",
-            "rid": "ri.MaskState.unmaskedVertexCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MaskState.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MaskState.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1439,7 +1626,7 @@
     "SculptLayer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1452,7 +1639,7 @@
           "cardinality": "ONE",
           "displayName": "parentProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SculptProject.project-contains-layer.SculptLayer",
+          "linkTypeRid": "ri.SculptProject.project-has-layer.SculptLayer",
           "objectTypeApiName": "SculptProject",
           "status": "ACTIVE"
         },
@@ -1469,7 +1656,7 @@
         "aliases": [],
         "apiName": "SculptLayer",
         "datasources": [],
-        "description": "A named layer within a sculpt project that can receive brush strokes and be baked down.",
+        "description": "A named layer within a sculpt project that can receive brush strokes, be baked down, or toggled for visibility.",
         "displayName": "Sculpt Layer",
         "icon": {
           "color": "#2D72D2",
@@ -1479,6 +1666,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SculptLayer.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1539,12 +1738,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isBaked": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.SculptLayer.isActive",
+            "displayName": "IsBaked",
+            "rid": "ri.SculptLayer.isBaked",
             "status": {
               "type": "active"
             },
@@ -1587,12 +1786,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SculptLayer.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "opacity": {
             "dataType": {
               "type": "double"
             },
             "displayName": "Opacity",
             "rid": "ri.SculptLayer.opacity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SculptLayer.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1633,7 +1856,7 @@
     "SculptProject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1645,32 +1868,50 @@
           "apiName": "layers",
           "cardinality": "MANY",
           "displayName": "layers",
-          "linkTypeRid": "ri.SculptProject.project-contains-layer.SculptLayer",
+          "linkTypeRid": "ri.SculptProject.project-has-layer.SculptLayer",
           "objectTypeApiName": "SculptLayer",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "maskStates",
+          "cardinality": "MANY",
+          "displayName": "maskStates",
+          "linkTypeRid": "ri.SculptProject.project-has-mask-state.MaskState",
+          "objectTypeApiName": "MaskState",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "symmetrySettings",
+          "cardinality": "MANY",
+          "displayName": "symmetrySettings",
+          "linkTypeRid": "ri.SculptProject.project-has-symmetry.SymmetrySetting",
+          "objectTypeApiName": "SymmetrySetting",
           "status": "ACTIVE"
         },
         {
           "apiName": "topologyOperations",
           "cardinality": "MANY",
           "displayName": "topologyOperations",
-          "linkTypeRid": "ri.SculptProject.project-has-topology-history.TopologyOperation",
+          "linkTypeRid": "ri.SculptProject.project-has-topology-op.TopologyOperation",
           "objectTypeApiName": "TopologyOperation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "maskState",
-          "cardinality": "MANY",
-          "displayName": "maskState",
-          "linkTypeRid": "ri.SculptProject.project-tracks-mask-state.MaskState",
-          "objectTypeApiName": "MaskState",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-sculpt-ontology-to-repository-anchor.SculptProject",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "symmetrySetting",
-          "cardinality": "MANY",
-          "displayName": "symmetrySetting",
-          "linkTypeRid": "ri.SculptProject.project-uses-symmetry.SymmetrySetting",
-          "objectTypeApiName": "SymmetrySetting",
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-sculpt-ontology-to-canonical-parent.SculptProject",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1678,7 +1919,7 @@
         "aliases": [],
         "apiName": "SculptProject",
         "datasources": [],
-        "description": "A top-level sculpting document containing mesh data, layers, and brush history.",
+        "description": "Top-level sculpting document that owns layers, symmetry settings, and topology state.",
         "displayName": "Sculpt Project",
         "icon": {
           "color": "#2D72D2",
@@ -1688,6 +1929,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SculptProject.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1748,24 +2001,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isArchived": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsArchived",
-            "rid": "ri.SculptProject.isArchived",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "meshFaceCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MeshFaceCount",
-            "rid": "ri.SculptProject.meshFaceCount",
+            "displayName": "IsActive",
+            "rid": "ri.SculptProject.isActive",
             "status": {
               "type": "active"
             },
@@ -1784,12 +2025,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SculptProject.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "projectName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ProjectName",
             "rid": "ri.SculptProject.projectName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SculptProject.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1830,7 +2095,7 @@
     "SymmetrySetting": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1839,11 +2104,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "appliedProject",
+          "apiName": "parentProject",
           "cardinality": "ONE",
-          "displayName": "appliedProject",
+          "displayName": "parentProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SculptProject.project-uses-symmetry.SymmetrySetting",
+          "linkTypeRid": "ri.SculptProject.project-has-symmetry.SymmetrySetting",
           "objectTypeApiName": "SculptProject",
           "status": "ACTIVE"
         }
@@ -1852,7 +2117,7 @@
         "aliases": [],
         "apiName": "SymmetrySetting",
         "datasources": [],
-        "description": "Axis-aligned symmetry configuration for brush operations.",
+        "description": "Per-axis symmetry configuration (X, Y, Z mirroring) for a sculpt project.",
         "displayName": "Symmetry Setting",
         "icon": {
           "color": "#2D72D2",
@@ -1862,6 +2127,54 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "axisXenabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AxisXenabled",
+            "rid": "ri.SymmetrySetting.axisXenabled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "axisYenabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AxisYenabled",
+            "rid": "ri.SymmetrySetting.axisYenabled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "axisZenabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AxisZenabled",
+            "rid": "ri.SymmetrySetting.axisZenabled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SymmetrySetting.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1922,36 +2235,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mirrorX": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "MirrorX",
-            "rid": "ri.SymmetrySetting.mirrorX",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SymmetrySetting.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mirrorY": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "MirrorY",
-            "rid": "ri.SymmetrySetting.mirrorY",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "mirrorZ": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "MirrorZ",
-            "rid": "ri.SymmetrySetting.mirrorZ",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SymmetrySetting.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1992,7 +2293,7 @@
     "TopologyOperation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2001,11 +2302,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceProject",
+          "apiName": "parentProject",
           "cardinality": "ONE",
-          "displayName": "sourceProject",
+          "displayName": "parentProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SculptProject.project-has-topology-history.TopologyOperation",
+          "linkTypeRid": "ri.SculptProject.project-has-topology-op.TopologyOperation",
           "objectTypeApiName": "SculptProject",
           "status": "ACTIVE"
         }
@@ -2014,7 +2315,7 @@
         "aliases": [],
         "apiName": "TopologyOperation",
         "datasources": [],
-        "description": "A mesh topology transformation such as remesh, subdivide, repair, or hole fill.",
+        "description": "A mesh topology operation (remesh, repair, diagnostic) executed against a sculpt project.",
         "displayName": "Topology Operation",
         "icon": {
           "color": "#2D72D2",
@@ -2024,12 +2325,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "cellSize": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CellSize",
-            "rid": "ri.TopologyOperation.cellSize",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TopologyOperation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2108,6 +2409,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isCompleted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCompleted",
+            "rid": "ri.TopologyOperation.isCompleted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TopologyOperation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "operationType": {
             "dataType": {
               "type": "string"
@@ -2120,24 +2445,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postVertexCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PostVertexCount",
-            "rid": "ri.TopologyOperation.postVertexCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TopologyOperation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "preVertexCount": {
+          "targetVertexCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PreVertexCount",
-            "rid": "ri.TopologyOperation.preVertexCount",
+            "displayName": "TargetVertexCount",
+            "rid": "ri.TopologyOperation.targetVertexCount",
             "status": {
               "type": "active"
             },
@@ -2174,54 +2499,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiSculptOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kamiSculptOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-sculpt-ontology-to-repository-anchor.SculptProject",
+          "objectTypeApiName": "SculptProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiSculptOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kamiSculptOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-sculpt-ontology-to-canonical-parent.SculptProject",
+          "objectTypeApiName": "SculptProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSculpt",
-    "description": "Ontology for the kami digital-clay sculpting workspace, modelling sculpt projects, brush strokes, layers, mesh topology operations, and masking state.",
+    "description": "Digital-clay sculpting domain ontology covering projects, layers, brush strokes, masking, symmetry, and topology operations for the kami-engine-sculpt WebGPU workspace.",
     "displayName": "Kami Sculpt Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sculpt-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
