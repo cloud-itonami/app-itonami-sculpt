@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeTopologyOperation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cellSize: {
-      displayName: 'CellSize';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,20 +53,32 @@ export namespace executeTopologyOperation {
       nullable: false;
       type: 'string';
     };
+    isCompleted: {
+      displayName: 'IsCompleted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     operationType: {
       displayName: 'OperationType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    postVertexCount: {
-      displayName: 'PostVertexCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    preVertexCount: {
-      displayName: 'PreVertexCount';
+    targetVertexCount: {
+      displayName: 'TargetVertexCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -86,10 +98,10 @@ export namespace executeTopologyOperation {
   };
 
   /**
-   * Run a mesh topology transformation (remesh, subdivide, repair, or hole fill) and record results.
+   * Run a mesh topology operation (remesh, repair, or diagnose) against the project mesh.
    */
   export interface Params {
-    readonly cellSize: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +115,15 @@ export namespace executeTopologyOperation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isCompleted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly operationType: ActionParam.PrimitiveType<'string'>;
 
-    readonly postVertexCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly preVertexCount: ActionParam.PrimitiveType<'integer'>;
+    readonly targetVertexCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace executeTopologyOperation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run a mesh topology transformation (remesh, subdivide, repair, or hole fill) and record results.
+     * Run a mesh topology operation (remesh, repair, or diagnose) against the project mesh.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeTopologyOperation.Params,
@@ -132,29 +148,31 @@ export namespace executeTopologyOperation {
 }
 
 /**
- * Run a mesh topology transformation (remesh, subdivide, repair, or hole fill) and record results.
+ * Run a mesh topology operation (remesh, repair, or diagnose) against the project mesh.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} cellSize
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isCompleted
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} operationType
- * @param {ActionParam.PrimitiveType<"integer">} [postVertexCount]
- * @param {ActionParam.PrimitiveType<"integer">} preVertexCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} targetVertexCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface executeTopologyOperation extends ActionDefinition<executeTopologyOperation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeTopologyOperation';
-    description: 'Run a mesh topology transformation (remesh, subdivide, repair, or hole fill) and record results.';
+    description: 'Run a mesh topology operation (remesh, repair, or diagnose) against the project mesh.';
     displayName: 'Execute Topology Operation';
     modifiedEntities: {
       TopologyOperation: {

@@ -18,16 +18,19 @@ import type {
 
 export namespace SculptLayer {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isBaked'
     | 'isVisible'
     | 'layerIndex'
     | 'layerName'
+    | 'ontologyVerificationState'
     | 'opacity'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,6 +40,12 @@ export namespace SculptLayer {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +79,9 @@ export namespace SculptLayer {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsBaked'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isBaked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +103,21 @@ export namespace SculptLayer {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Opacity'
      */
     readonly opacity: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface SculptLayer extends $ObjectTypeDefinition {
     strictProps: SculptLayer.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SculptLayer';
-    description: 'A named layer within a sculpt project that can receive brush strokes and be baked down.';
+    description: 'A named layer within a sculpt project that can receive brush strokes, be baked down, or toggled for visibility.';
     displayName: 'Sculpt Layer';
     icon: {
       type: 'blueprint';
@@ -148,10 +169,10 @@ export interface SculptLayer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentProject: $ObjectMetadata.Link<SculptProject, false>;
@@ -161,6 +182,12 @@ export interface SculptLayer extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +221,9 @@ export interface SculptLayer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsBaked'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBaked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +245,21 @@ export interface SculptLayer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Opacity'
        */
       opacity: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

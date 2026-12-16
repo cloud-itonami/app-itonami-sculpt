@@ -11,6 +11,30 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace toggleSymmetryAxis {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    axisXenabled: {
+      displayName: 'AxisXenabled';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    axisYenabled: {
+      displayName: 'AxisYenabled';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    axisZenabled: {
+      displayName: 'AxisZenabled';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,23 +65,17 @@ export namespace toggleSymmetryAxis {
       nullable: false;
       type: 'string';
     };
-    mirrorX: {
-      displayName: 'MirrorX';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    mirrorY: {
-      displayName: 'MirrorY';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    mirrorZ: {
-      displayName: 'MirrorZ';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -74,9 +92,17 @@ export namespace toggleSymmetryAxis {
   };
 
   /**
-   * Enable or disable mirroring along a specified axis (X, Y, or Z).
+   * Enable or disable mirroring on a specified axis (X, Y, or Z).
    */
   export interface Params {
+    readonly axisXenabled: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly axisYenabled: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly axisZenabled: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -87,11 +113,9 @@ export namespace toggleSymmetryAxis {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly mirrorX: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly mirrorY: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly mirrorZ: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +125,7 @@ export namespace toggleSymmetryAxis {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enable or disable mirroring along a specified axis (X, Y, or Z).
+     * Enable or disable mirroring on a specified axis (X, Y, or Z).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: toggleSymmetryAxis.Params,
@@ -116,27 +140,30 @@ export namespace toggleSymmetryAxis {
 }
 
 /**
- * Enable or disable mirroring along a specified axis (X, Y, or Z).
+ * Enable or disable mirroring on a specified axis (X, Y, or Z).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} axisXenabled
+ * @param {ActionParam.PrimitiveType<"boolean">} axisYenabled
+ * @param {ActionParam.PrimitiveType<"boolean">} axisZenabled
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} mirrorX
- * @param {ActionParam.PrimitiveType<"boolean">} mirrorY
- * @param {ActionParam.PrimitiveType<"boolean">} mirrorZ
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface toggleSymmetryAxis extends ActionDefinition<toggleSymmetryAxis.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'toggleSymmetryAxis';
-    description: 'Enable or disable mirroring along a specified axis (X, Y, or Z).';
+    description: 'Enable or disable mirroring on a specified axis (X, Y, or Z).';
     displayName: 'Toggle Symmetry Axis';
     modifiedEntities: {
       SymmetrySetting: {

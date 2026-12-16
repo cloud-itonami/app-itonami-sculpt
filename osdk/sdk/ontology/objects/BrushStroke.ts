@@ -17,14 +17,16 @@ import type {
 
 export namespace BrushStroke {
   export type PropertyKeys =
-    | 'affectedVertexCount'
     | 'appliedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'radius'
+    | 'repositoryAnchorId'
     | 'strength'
     | 'strokeSpacing'
     | 'toolType'
@@ -32,22 +34,22 @@ export namespace BrushStroke {
     | 'validationDigest';
 
   export interface Links {
-    readonly appliedLayer: $SingleLinkAccessor<SculptLayer>;
+    readonly targetLayer: $SingleLinkAccessor<SculptLayer>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedVertexCount'
-     */
-    readonly affectedVertexCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'AppliedAt'
      */
     readonly appliedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +83,21 @@ export namespace BrushStroke {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Radius'
      */
     readonly radius: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface BrushStroke extends $ObjectTypeDefinition {
     strictProps: BrushStroke.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BrushStroke';
-    description: 'A single brush stroke applied to a sculpt layer, recording tool parameters and affected vertices.';
+    description: 'A single brush application event recorded against a sculpt layer, capturing tool parameters and spatial data.';
     displayName: 'Brush Stroke';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface BrushStroke extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appliedLayer: $ObjectMetadata.Link<SculptLayer, false>;
+      targetLayer: $ObjectMetadata.Link<SculptLayer, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +182,15 @@ export interface BrushStroke extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedVertexCount'
-       */
-      affectedVertexCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'AppliedAt'
        */
       appliedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +224,21 @@ export interface BrushStroke extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Radius'
        */
       radius: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

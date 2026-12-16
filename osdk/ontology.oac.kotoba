@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.kamisculptworkspace.ontology
+(ontology cloud.itonami.kamisculptontology.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-sculpt")
-  (:iri-base "https://itonami.cloud/ns/kami-sculpt-workspace#")
+  (:iri-base "https://itonami.cloud/ns/kami-sculpt-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :kami-sculpt-workspace/SculptProject
+  (class :kami-sculpt-ontology/SculptProject
     (:extends [:kotoba/Resource])
-    (:implements [:kami-sculpt-workspace/DomainGovernedArtifact])
-    (:primary-key :kami-sculpt-workspace/entityId)
-    (:required [:kami-sculpt-workspace/entityId :kami-sculpt-workspace/projectName :kami-sculpt-workspace/meshVertexCount :kami-sculpt-workspace/meshFaceCount :kami-sculpt-workspace/isArchived])
-    (:invariant "A project must have at least one layer; the active layer must always be visible and non-archived.")
-    (:meaning "governs the lifecycle of a sculpt project from creation through active editing to archival"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-sculpt-ontology/entityId)
+    (:required [:kami-sculpt-ontology/entityId :kami-sculpt-ontology/projectName :kami-sculpt-ontology/meshVertexCount :kami-sculpt-ontology/isActive])
+    (:invariant "A SculptProject must have at least one SculptLayer before any BrushStroke can be applied.")
+    (:meaning "governor"))
 
-  (class :kami-sculpt-workspace/SculptLayer
+  (class :kami-sculpt-ontology/SculptLayer
     (:extends [:kotoba/Resource])
-    (:implements [:kami-sculpt-workspace/DomainGovernedArtifact])
-    (:primary-key :kami-sculpt-workspace/entityId)
-    (:required [:kami-sculpt-workspace/entityId :kami-sculpt-workspace/layerName :kami-sculpt-workspace/layerIndex :kami-sculpt-workspace/opacity :kami-sculpt-workspace/isVisible :kami-sculpt-workspace/isActive])
-    (:invariant "Layer indices are unique and contiguous within [0, layerCount-1]; no two layers share the same index.")
-    (:meaning "enforces a total ordering of layers within a project by index"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-sculpt-ontology/entityId)
+    (:required [:kami-sculpt-ontology/entityId :kami-sculpt-ontology/layerName :kami-sculpt-ontology/layerIndex :kami-sculpt-ontology/opacity :kami-sculpt-ontology/isVisible :kami-sculpt-ontology/isBaked])
+    (:invariant "SculptLayer.layerIndex values must form a contiguous sequence from 0 to layerCount-1 with no gaps or duplicates.")
+    (:meaning "validator"))
 
-  (class :kami-sculpt-workspace/BrushStroke
+  (class :kami-sculpt-ontology/BrushStroke
     (:extends [:kotoba/Resource])
-    (:implements [:kami-sculpt-workspace/DomainGovernedArtifact])
-    (:primary-key :kami-sculpt-workspace/entityId)
-    (:required [:kami-sculpt-workspace/entityId :kami-sculpt-workspace/toolType :kami-sculpt-workspace/radius :kami-sculpt-workspace/strength :kami-sculpt-workspace/strokeSpacing :kami-sculpt-workspace/appliedAt :kami-sculpt-workspace/affectedVertexCount])
-    (:invariant "A BrushStroke must reference a SculptLayer whose isActive is true at the time of application.")
-    (:meaning "ensures every brush stroke is attributed to exactly one active layer"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-sculpt-ontology/entityId)
+    (:required [:kami-sculpt-ontology/entityId :kami-sculpt-ontology/toolType :kami-sculpt-ontology/radius :kami-sculpt-ontology/strength :kami-sculpt-ontology/strokeSpacing :kami-sculpt-ontology/appliedAt])
+    (:invariant "MaskState.maskedVertexCount must be non-negative and never exceed the parent project's meshVertexCount.")
+    (:meaning "auditor"))
 
-  (class :kami-sculpt-workspace/TopologyOperation
+  (class :kami-sculpt-ontology/MaskState
     (:extends [:kotoba/Resource])
-    (:implements [:kami-sculpt-workspace/DomainGovernedArtifact])
-    (:primary-key :kami-sculpt-workspace/entityId)
-    (:required [:kami-sculpt-workspace/entityId :kami-sculpt-workspace/operationType :kami-sculpt-workspace/cellSize :kami-sculpt-workspace/preVertexCount :kami-sculpt-workspace/postVertexCount :kami-sculpt-workspace/executedAt])
-    (:invariant "preVertexCount and postVertexCount must be non-negative integers; voxel-remesh must produce postVertexCount > 0.")
-    (:meaning "tracks vertex count changes across topology operations for diagnostics"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-sculpt-ontology/entityId)
+    (:required [:kami-sculpt-ontology/entityId :kami-sculpt-ontology/maskedVertexCount :kami-sculpt-ontology/lastOperation :kami-sculpt-ontology/isMaskActive])
+    (:invariant "At most one of axisXEnabled, axisYEnabled, axisZEnabled may be true simultaneously to prevent conflicting mirror transforms.")
+    (:meaning "guardian"))
 
-  (class :kami-sculpt-workspace/MaskState
+  (class :kami-sculpt-ontology/SymmetrySetting
     (:extends [:kotoba/Resource])
-    (:implements [:kami-sculpt-workspace/DomainGovernedArtifact])
-    (:primary-key :kami-sculpt-workspace/entityId)
-    (:required [:kami-sculpt-workspace/entityId :kami-sculpt-workspace/maskedVertexCount :kami-sculpt-workspace/unmaskedVertexCount :kami-sculpt-workspace/lastMaskOperation])
-    (:invariant "maskedVertexCount + unmaskedVertexCount must equal the project's meshVertexCount.")
-    (:meaning "ensures masked and unmasked counts always sum to total mesh vertices"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-sculpt-ontology/entityId)
+    (:required [:kami-sculpt-ontology/entityId :kami-sculpt-ontology/axisXenabled :kami-sculpt-ontology/axisYenabled :kami-sculpt-ontology/axisZenabled])
+    (:invariant "A completed TopologyOperation must not be re-executed; isCompleted=true blocks further execution against the same entityId.")
+    (:meaning "sentinel"))
 
-  (class :kami-sculpt-workspace/SymmetrySetting
+  (class :kami-sculpt-ontology/TopologyOperation
     (:extends [:kotoba/Resource])
-    (:implements [:kami-sculpt-workspace/DomainGovernedArtifact])
-    (:primary-key :kami-sculpt-workspace/entityId)
-    (:required [:kami-sculpt-workspace/entityId :kami-sculpt-workspace/mirrorX :kami-sculpt-workspace/mirrorY :kami-sculpt-workspace/mirrorZ])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-sculpt-ontology/entityId)
+    (:required [:kami-sculpt-ontology/entityId :kami-sculpt-ontology/operationType :kami-sculpt-ontology/targetVertexCount :kami-sculpt-ontology/isCompleted :kami-sculpt-ontology/executedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Axis-aligned symmetry configuration for brush operations."))
+    (:meaning "A mesh topology operation (remesh, repair, diagnostic) executed against a sculpt project."))
 
-  (relation :kami-sculpt-workspace/projectContainsLayer
-    (:from :kami-sculpt-workspace/SculptProject)
-    (:to :kami-sculpt-workspace/SculptLayer)
-    (:foreign-key :kami-sculpt-workspace/entityId))
+  (relation :kami-sculpt-ontology/projectHasLayer
+    (:from :kami-sculpt-ontology/SculptProject)
+    (:to :kami-sculpt-ontology/SculptLayer)
+    (:foreign-key :kami-sculpt-ontology/entityId))
 
-  (relation :kami-sculpt-workspace/layerReceivesStroke
-    (:from :kami-sculpt-workspace/SculptLayer)
-    (:to :kami-sculpt-workspace/BrushStroke)
-    (:foreign-key :kami-sculpt-workspace/entityId))
+  (relation :kami-sculpt-ontology/layerReceivesStroke
+    (:from :kami-sculpt-ontology/SculptLayer)
+    (:to :kami-sculpt-ontology/BrushStroke)
+    (:foreign-key :kami-sculpt-ontology/entityId))
 
-  (relation :kami-sculpt-workspace/projectHasTopologyHistory
-    (:from :kami-sculpt-workspace/SculptProject)
-    (:to :kami-sculpt-workspace/TopologyOperation)
-    (:foreign-key :kami-sculpt-workspace/entityId))
+  (relation :kami-sculpt-ontology/projectHasMaskState
+    (:from :kami-sculpt-ontology/SculptProject)
+    (:to :kami-sculpt-ontology/MaskState)
+    (:foreign-key :kami-sculpt-ontology/entityId))
 
-  (relation :kami-sculpt-workspace/projectTracksMaskState
-    (:from :kami-sculpt-workspace/SculptProject)
-    (:to :kami-sculpt-workspace/MaskState)
-    (:foreign-key :kami-sculpt-workspace/entityId))
+  (relation :kami-sculpt-ontology/projectHasSymmetry
+    (:from :kami-sculpt-ontology/SculptProject)
+    (:to :kami-sculpt-ontology/SymmetrySetting)
+    (:foreign-key :kami-sculpt-ontology/entityId))
 
-  (relation :kami-sculpt-workspace/projectUsesSymmetry
-    (:from :kami-sculpt-workspace/SculptProject)
-    (:to :kami-sculpt-workspace/SymmetrySetting)
-    (:foreign-key :kami-sculpt-workspace/entityId))
+  (relation :kami-sculpt-ontology/projectHasTopologyOp
+    (:from :kami-sculpt-ontology/SculptProject)
+    (:to :kami-sculpt-ontology/TopologyOperation)
+    (:foreign-key :kami-sculpt-ontology/entityId))
 
-  (action :kami-sculpt-workspace/create-sculpt-project
-    (:target :kami-sculpt-workspace/SculptProject)
+  (cross-relation :kami-sculpt-ontology/kamiSculptOntologyToRepositoryAnchor
+    (:from :kami-sculpt-ontology/SculptProject)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kami-sculpt-ontology/repositoryAnchorId))
+
+  (cross-relation :kami-sculpt-ontology/kamiSculptOntologyToCanonicalParent
+    (:from :kami-sculpt-ontology/SculptProject)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kami-sculpt-ontology/canonicalTargetId))
+
+  (action :kami-sculpt-ontology/create-sculpt-project
+    (:target :kami-sculpt-ontology/SculptProject)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initialize a new sculpt project with a base mesh and default layer."))
+    (:meaning "Initialize a new sculpting document with a base mesh and default layer stack."))
 
-  (action :kami-sculpt-workspace/add-sculpt-layer
-    (:target :kami-sculpt-workspace/SculptLayer)
+  (action :kami-sculpt-ontology/add-sculpt-layer
+    (:target :kami-sculpt-ontology/SculptLayer)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Append a new named layer to the active sculpt project at the top of the stack."))
+    (:meaning "Append a new named layer to the project's layer stack at the specified index."))
 
-  (action :kami-sculpt-workspace/apply-brush-stroke
-    (:target :kami-sculpt-workspace/BrushStroke)
+  (action :kami-sculpt-ontology/apply-brush-stroke
+    (:target :kami-sculpt-ontology/BrushStroke)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a brush stroke with tool parameters onto the currently active layer."))
+    (:meaning "Record a brush stroke event with tool parameters against the active layer."))
 
-  (action :kami-sculpt-workspace/execute-topology-operation
-    (:target :kami-sculpt-workspace/TopologyOperation)
+  (action :kami-sculpt-ontology/toggle-symmetry-axis
+    (:target :kami-sculpt-ontology/SymmetrySetting)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run a mesh topology transformation (remesh, subdivide, repair, or hole fill) and record results."))
+    (:meaning "Enable or disable mirroring on a specified axis (X, Y, or Z)."))
 
-  (action :kami-sculpt-workspace/update-mask-state
-    (:target :kami-sculpt-workspace/MaskState)
+  (action :kami-sculpt-ontology/update-mask-state
+    (:target :kami-sculpt-ontology/MaskState)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Apply a mask operation (clear, invert, grow, shrink, blur, sharpen) and update vertex counts."))
+    (:meaning "Apply a mask operation (clear, invert, grow, shrink, blur, sharpen) and update masked-vertex count."))
 
-  (action :kami-sculpt-workspace/toggle-symmetry-axis
-    (:target :kami-sculpt-workspace/SymmetrySetting)
+  (action :kami-sculpt-ontology/execute-topology-operation
+    (:target :kami-sculpt-ontology/TopologyOperation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Enable or disable mirroring along a specified axis (X, Y, or Z)."))
+    (:meaning "Run a mesh topology operation (remesh, repair, or diagnose) against the project mesh."))
 
 )

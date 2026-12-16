@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace applyBrushStroke {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    affectedVertexCount: {
-      displayName: 'AffectedVertexCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     appliedAt: {
       displayName: 'AppliedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,11 +53,23 @@ export namespace applyBrushStroke {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     radius: {
       displayName: 'Radius';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     strength: {
       displayName: 'Strength';
@@ -92,12 +104,12 @@ export namespace applyBrushStroke {
   };
 
   /**
-   * Record a brush stroke with tool parameters onto the currently active layer.
+   * Record a brush stroke event with tool parameters against the active layer.
    */
   export interface Params {
-    readonly affectedVertexCount?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly appliedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,7 +121,11 @@ export namespace applyBrushStroke {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly radius: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly strength: ActionParam.PrimitiveType<'double'>;
 
@@ -125,7 +141,7 @@ export namespace applyBrushStroke {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a brush stroke with tool parameters onto the currently active layer.
+     * Record a brush stroke event with tool parameters against the active layer.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: applyBrushStroke.Params,
@@ -140,20 +156,22 @@ export namespace applyBrushStroke {
 }
 
 /**
- * Record a brush stroke with tool parameters onto the currently active layer.
+ * Record a brush stroke event with tool parameters against the active layer.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [affectedVertexCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [appliedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} radius
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} strength
  * @param {ActionParam.PrimitiveType<"double">} [strokeSpacing]
  * @param {ActionParam.PrimitiveType<"string">} toolType
@@ -163,7 +181,7 @@ export namespace applyBrushStroke {
 export interface applyBrushStroke extends ActionDefinition<applyBrushStroke.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'applyBrushStroke';
-    description: 'Record a brush stroke with tool parameters onto the currently active layer.';
+    description: 'Record a brush stroke event with tool parameters against the active layer.';
     displayName: 'Apply Brush Stroke';
     modifiedEntities: {
       BrushStroke: {

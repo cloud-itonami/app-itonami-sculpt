@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace addSculptLayer {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,8 +47,8 @@ export namespace addSculptLayer {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isBaked: {
+      displayName: 'IsBaked';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -65,11 +71,23 @@ export namespace addSculptLayer {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     opacity: {
       displayName: 'Opacity';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace addSculptLayer {
   };
 
   /**
-   * Append a new named layer to the active sculpt project at the top of the stack.
+   * Append a new named layer to the project's layer stack at the specified index.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,7 +119,7 @@ export namespace addSculptLayer {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isBaked?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly isVisible?: ActionParam.PrimitiveType<'boolean'> | null;
 
@@ -107,7 +127,11 @@ export namespace addSculptLayer {
 
     readonly layerName: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly opacity: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace addSculptLayer {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Append a new named layer to the active sculpt project at the top of the stack.
+     * Append a new named layer to the project's layer stack at the specified index.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: addSculptLayer.Params,
@@ -132,29 +156,32 @@ export namespace addSculptLayer {
 }
 
 /**
- * Append a new named layer to the active sculpt project at the top of the stack.
+ * Append a new named layer to the project's layer stack at the specified index.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isBaked]
  * @param {ActionParam.PrimitiveType<"boolean">} [isVisible]
  * @param {ActionParam.PrimitiveType<"integer">} layerIndex
  * @param {ActionParam.PrimitiveType<"string">} layerName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} opacity
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface addSculptLayer extends ActionDefinition<addSculptLayer.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'addSculptLayer';
-    description: 'Append a new named layer to the active sculpt project at the top of the stack.';
+    description: "Append a new named layer to the project's layer stack at the specified index.";
     displayName: 'Add Sculpt Layer';
     modifiedEntities: {
       SculptLayer: {

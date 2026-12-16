@@ -17,22 +17,31 @@ import type {
 
 export namespace MaskState {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastMaskOperation'
+    | 'isMaskActive'
+    | 'lastOperation'
     | 'maskedVertexCount'
-    | 'unmaskedVertexCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly trackedProject: $SingleLinkAccessor<SculptProject>;
+    readonly parentProject: $SingleLinkAccessor<SculptProject>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +75,15 @@ export namespace MaskState {
     /**
      *   property status: active
      *
-     *   display name: 'LastMaskOperation'
+     *   display name: 'IsMaskActive'
      */
-    readonly lastMaskOperation: $PropType['string'] | undefined;
+    readonly isMaskActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastOperation'
+     */
+    readonly lastOperation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +93,15 @@ export namespace MaskState {
     /**
      *   property status: active
      *
-     *   display name: 'UnmaskedVertexCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly unmaskedVertexCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface MaskState extends $ObjectTypeDefinition {
     strictProps: MaskState.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MaskState';
-    description: 'Vertex masking state for a sculpt project, tracking masked and unmasked vertex counts.';
+    description: 'Vertex masking state for a sculpt project, tracking masked-vertex count and mask operations.';
     displayName: 'Mask State';
     icon: {
       type: 'blueprint';
@@ -132,18 +153,24 @@ export interface MaskState extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedProject: $ObjectMetadata.Link<SculptProject, false>;
+      parentProject: $ObjectMetadata.Link<SculptProject, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,9 +204,15 @@ export interface MaskState extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastMaskOperation'
+       *   display name: 'IsMaskActive'
        */
-      lastMaskOperation: $PropertyDef<'string', 'nullable', 'single'>;
+      isMaskActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastOperation'
+       */
+      lastOperation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +222,15 @@ export interface MaskState extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UnmaskedVertexCount'
+       *   display name: 'OntologyVerificationState'
        */
-      unmaskedVertexCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

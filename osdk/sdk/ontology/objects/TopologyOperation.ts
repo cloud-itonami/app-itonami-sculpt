@@ -17,30 +17,32 @@ import type {
 
 export namespace TopologyOperation {
   export type PropertyKeys =
-    | 'cellSize'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isCompleted'
+    | 'ontologyVerificationState'
     | 'operationType'
-    | 'postVertexCount'
-    | 'preVertexCount'
+    | 'repositoryAnchorId'
+    | 'targetVertexCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceProject: $SingleLinkAccessor<SculptProject>;
+    readonly parentProject: $SingleLinkAccessor<SculptProject>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellSize'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellSize: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace TopologyOperation {
     /**
      *   property status: active
      *
+     *   display name: 'IsCompleted'
+     */
+    readonly isCompleted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OperationType'
      */
     readonly operationType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostVertexCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly postVertexCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreVertexCount'
+     *   display name: 'TargetVertexCount'
      */
-    readonly preVertexCount: $PropType['integer'] | undefined;
+    readonly targetVertexCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface TopologyOperation extends $ObjectTypeDefinition {
     strictProps: TopologyOperation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TopologyOperation';
-    description: 'A mesh topology transformation such as remesh, subdivide, repair, or hole fill.';
+    description: 'A mesh topology operation (remesh, repair, diagnostic) executed against a sculpt project.';
     displayName: 'Topology Operation';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface TopologyOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceProject: $ObjectMetadata.Link<SculptProject, false>;
+      parentProject: $ObjectMetadata.Link<SculptProject, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface TopologyOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellSize'
+       *   display name: 'CanonicalTargetId'
        */
-      cellSize: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface TopologyOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsCompleted'
+       */
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OperationType'
        */
       operationType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostVertexCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      postVertexCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreVertexCount'
+       *   display name: 'TargetVertexCount'
        */
-      preVertexCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetVertexCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
